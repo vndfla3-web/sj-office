@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#F5EFE4" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="assets/avatar.png" />
   <title>SJ Office · 성주오피스</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet" />
@@ -11,7 +16,6 @@
       --bg: #F5EFE4;
       --bg-grad-top: #F8F3EA;
       --card: #FFFDF9;
-      --card-soft: #FBF7EE;
       --hero-bg: linear-gradient(155deg, #FFFBF2 0%, #F7EBD5 100%);
       --border: #E8DEC9;
       --border-soft: #EFE7D6;
@@ -27,16 +31,12 @@
       --accent-green-bg: #ECF6F0;
       --highlight: #F5DC9B;
       --shadow-sm: 0 2px 10px rgba(48, 36, 20, 0.05);
-      --shadow-md: 0 8px 24px rgba(48, 36, 20, 0.08);
       --radius-lg: 22px;
       --radius-md: 16px;
       --radius-pill: 999px;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
@@ -51,7 +51,7 @@
     .app-shell {
       max-width: 460px;
       margin: 0 auto;
-      padding: 16px 16px 48px;
+      padding: 16px 16px 56px;
       background: linear-gradient(180deg, var(--bg-grad-top) 0%, var(--bg) 100%);
       min-height: 100vh;
     }
@@ -62,13 +62,10 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 14px;
+      gap: 8px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; }
 
     .brand-avatar {
       width: 42px;
@@ -80,41 +77,50 @@
       background: #FFF6DC;
     }
 
-    .brand-title {
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      line-height: 1.15;
+    .brand-title { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+    .brand-sub { font-size: 12px; color: var(--text-sub); margin-top: 2px; }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .brand-sub {
-      font-size: 12px;
-      color: var(--text-sub);
-      margin-top: 2px;
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--card);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      padding: 0;
+    }
+    .icon-btn.active {
+      background: var(--dark);
+      color: #FFFDF9;
+      border-color: var(--dark);
     }
 
     .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius-pill);
-      padding: 6px 11px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text);
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
       box-shadow: var(--shadow-sm);
+      white-space: nowrap;
     }
 
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      display: inline-block;
-      flex-shrink: 0;
-    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
     .dot-green { background: var(--accent-green); }
     .dot-red { background: var(--accent-red); }
     .dot-amber { background: var(--accent-amber); }
@@ -174,33 +180,10 @@
       margin-bottom: 10px;
     }
 
-    .hero-title {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.32;
-      margin: 0 0 12px;
-      color: var(--text);
-    }
-
-    .hero-highlight {
-      background: linear-gradient(180deg, transparent 48%, var(--highlight) 48%);
-      padding: 0 3px;
-      border-radius: 3px;
-    }
-
-    .hero-desc {
-      font-size: 13.5px;
-      color: #544A40;
-      margin: 0 0 14px;
-      line-height: 1.55;
-    }
-
-    .hero-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .hero-title { font-size: 22px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.32; margin: 0 0 12px; }
+    .hero-highlight { background: linear-gradient(180deg, transparent 48%, var(--highlight) 48%); padding: 0 3px; border-radius: 3px; }
+    .hero-desc { font-size: 13.5px; color: #544A40; margin: 0 0 14px; line-height: 1.55; }
+    .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .stat-chip {
       display: inline-flex;
@@ -212,10 +195,9 @@
       padding: 6px 12px;
       font-size: 12.5px;
       font-weight: 700;
-      color: var(--text);
     }
 
-    /* Office Map Card */
+    /* Cards & Map */
     .card-box {
       background: var(--card);
       border: 1px solid var(--border);
@@ -225,24 +207,9 @@
       margin-bottom: 18px;
     }
 
-    .card-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .card-label {
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--text-sub);
-    }
-
-    .card-hint {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
+    .card-top-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .card-label { font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; color: var(--text-sub); }
+    .card-hint { font-size: 12px; color: var(--text-muted); }
 
     .map-wrap {
       position: relative;
@@ -251,14 +218,7 @@
       border: 1px solid var(--border-soft);
       background: #EFE4D0;
     }
-
-    .map-img {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-    }
+    .map-img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
 
     .map-pin {
       position: absolute;
@@ -279,612 +239,163 @@
       font-family: inherit;
       white-space: nowrap;
     }
+    .map-pin:active { transform: scale(0.94); }
 
-    .map-pin:active {
-      transform: scale(0.95);
-    }
-
-    .pin-badge {
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: var(--radius-pill);
-      background: #F4EDE0;
-      color: var(--text-sub);
-    }
-
-    .pin-badge.alert {
-      background: var(--accent-red-bg);
-      color: var(--accent-red);
-    }
-
-    .pin-badge.good {
-      background: var(--accent-green-bg);
-      color: var(--accent-green);
-    }
-
-    .pin-dot {
-      position: absolute;
-      top: -3px;
-      right: -2px;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      border: 1.5px solid #FFFDF9;
-    }
+    .pin-badge { font-size: 10.5px; font-weight: 700; padding: 2px 6px; border-radius: var(--radius-pill); background: #F4EDE0; color: var(--text-sub); }
+    .pin-badge.alert { background: var(--accent-red-bg); color: var(--accent-red); }
+    .pin-badge.good { background: var(--accent-green-bg); color: var(--accent-green); }
+    .pin-dot { position: absolute; top: -3px; right: -2px; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid #FFFDF9; }
 
     /* Section Header */
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin: 20px 2px 10px;
-    }
+    .section-head { display: flex; align-items: center; justify-content: space-between; margin: 20px 2px 10px; }
+    .section-title { display: flex; align-items: center; gap: 7px; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+    .count-pill { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 7px; border-radius: var(--radius-pill); background: #E8E0D1; color: var(--text-sub); font-size: 12px; font-weight: 700; }
+    .section-sub { font-size: 12px; color: var(--text-muted); }
 
-    .section-title {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .count-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 22px;
-      height: 22px;
-      padding: 0 7px;
-      border-radius: var(--radius-pill);
-      background: #E8E0D1;
-      color: var(--text-sub);
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .section-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    /* Achievements 2x2 Grid */
-    .ach-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .ach-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      gap: 9px;
-      align-items: flex-start;
-    }
-
-    .ach-icon {
-      width: 30px;
-      height: 30px;
-      border-radius: 10px;
-      background: #F6EFE2;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 15px;
-      flex-shrink: 0;
-    }
-
-    .ach-title {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--text);
-      line-height: 1.25;
-      margin-bottom: 3px;
-    }
-
-    .ach-desc {
-      font-size: 11.5px;
-      color: var(--text-sub);
-      line-height: 1.35;
-    }
+    /* Achievements */
+    .ach-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+    .ach-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px; box-shadow: var(--shadow-sm); display: flex; gap: 9px; align-items: flex-start; }
+    .ach-icon { width: 30px; height: 30px; border-radius: 10px; background: #F6EFE2; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+    .ach-title { font-size: 13px; font-weight: 800; line-height: 1.25; margin-bottom: 3px; }
+    .ach-desc { font-size: 11.5px; color: var(--text-sub); line-height: 1.35; }
 
     /* Quick Services */
-    .service-row {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 16px;
-      scrollbar-width: none;
-    }
+    .service-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 16px; scrollbar-width: none; }
     .service-row::-webkit-scrollbar { display: none; }
-
-    .service-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-      padding: 8px 13px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-pill);
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
-      text-decoration: none;
-      box-shadow: var(--shadow-sm);
-    }
+    .service-chip { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; padding: 8px 13px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-pill); font-size: 13px; font-weight: 700; color: var(--text); text-decoration: none; box-shadow: var(--shadow-sm); }
 
     /* Routine Timeline */
-    .routine-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 14px;
-    }
-
-    .routine-track {
-      display: flex;
-      gap: 0;
-      overflow-x: auto;
-      padding: 8px 2px 6px;
-      scrollbar-width: none;
-    }
+    .routine-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px; box-shadow: var(--shadow-sm); margin-bottom: 14px; }
+    .routine-track { display: flex; gap: 0; overflow-x: auto; padding: 8px 2px 6px; scrollbar-width: none; }
     .routine-track::-webkit-scrollbar { display: none; }
+    .routine-step { position: relative; min-width: 74px; flex: 1; text-align: left; padding-right: 8px; }
+    .routine-step::before { content: ''; position: absolute; top: 9px; left: 0; right: 0; height: 2px; background: #E7DEC9; z-index: 0; }
+    .routine-step.done::before { background: var(--accent-green); }
+    .routine-step:last-child::before { display: none; }
+    .step-node { position: relative; z-index: 1; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #D9CEB8; background: var(--card); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; margin-bottom: 8px; }
+    .routine-step.done .step-node { background: var(--accent-green); border-color: var(--accent-green); color: #fff; }
+    .routine-step.now .step-node { background: #C97642; border-color: #C97642; box-shadow: 0 0 0 4px rgba(201, 118, 66, 0.18); }
+    .step-time { font-size: 11.5px; font-weight: 800; }
+    .step-name { font-size: 11.5px; color: var(--text-sub); margin-top: 2px; white-space: nowrap; }
+    .step-status { font-size: 10.5px; font-weight: 700; color: #C97642; margin-top: 2px; }
+    .routine-footer { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-soft); font-size: 12.5px; font-weight: 600; color: #9A5B2C; display: flex; align-items: center; gap: 6px; }
 
-    .routine-step {
-      position: relative;
-      min-width: 78px;
-      flex: 1;
-      text-align: left;
-      padding-right: 8px;
-    }
-
-    .routine-step::before {
-      content: '';
-      position: absolute;
-      top: 9px;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: #E7DEC9;
-      z-index: 0;
-    }
-    .routine-step.done::before {
-      background: var(--accent-green);
-    }
-    .routine-step:last-child::before {
-      display: none;
-    }
-
-    .step-node {
-      position: relative;
-      z-index: 1;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      border: 2px solid #D9CEB8;
-      background: var(--card);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .routine-step.done .step-node {
-      background: var(--accent-green);
-      border-color: var(--accent-green);
-      color: #fff;
-    }
-
-    .routine-step.now .step-node {
-      background: #C97642;
-      border-color: #C97642;
-      box-shadow: 0 0 0 4px rgba(201, 118, 66, 0.18);
-    }
-
-    .step-time {
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .step-name {
-      font-size: 11.5px;
-      color: var(--text-sub);
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .step-status {
-      font-size: 10.5px;
-      font-weight: 700;
-      color: #C97642;
-      margin-top: 2px;
-    }
-
-    .routine-footer {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border-soft);
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #9A5B2C;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* Accordion Briefing */
-    .briefing-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 14px 16px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 14px;
-      cursor: pointer;
-    }
-
-    .briefing-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .briefing-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .briefing-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: #F4EDE0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 17px;
-      flex-shrink: 0;
-    }
-
-    .briefing-title {
-      font-size: 14.5px;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .briefing-preview {
-      font-size: 12px;
-      color: var(--text-sub);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 220px;
-    }
-
-    .briefing-date {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #F4EDE0;
-      border-radius: var(--radius-pill);
-      padding: 5px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-sub);
-      flex-shrink: 0;
-    }
-
-    .briefing-body {
-      display: none;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border-soft);
-      font-size: 13px;
-      color: #4B4137;
-    }
-    .briefing-card.open .briefing-body {
-      display: block;
-    }
-    .briefing-list {
-      margin: 0;
-      padding-left: 16px;
-    }
-    .briefing-list li {
-      margin-bottom: 6px;
-    }
+    /* Briefing */
+    .briefing-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 14px 16px; box-shadow: var(--shadow-sm); margin-bottom: 14px; cursor: pointer; }
+    .briefing-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .briefing-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .briefing-icon { width: 34px; height: 34px; border-radius: 10px; background: #F4EDE0; display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+    .briefing-title { font-size: 14.5px; font-weight: 800; }
+    .briefing-preview { font-size: 12px; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 215px; }
+    .briefing-date { display: inline-flex; align-items: center; gap: 6px; background: #F4EDE0; border-radius: var(--radius-pill); padding: 5px 10px; font-size: 12px; font-weight: 700; color: var(--text-sub); flex-shrink: 0; }
+    .briefing-body { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-soft); font-size: 13px; color: #4B4137; }
+    .briefing-card.open .briefing-body { display: block; }
+    .briefing-list { margin: 0; padding-left: 16px; }
+    .briefing-list li { margin-bottom: 6px; }
 
     /* Filter & Search */
-    .filter-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
+    .filter-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .filter-btn { display: flex; align-items: center; justify-content: center; gap: 7px; padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: var(--shadow-sm); font-family: inherit; }
+    .filter-btn.active { background: var(--dark); color: #FFFDF9; border-color: var(--dark); }
+    .badge-red { background: var(--accent-red-bg); color: var(--accent-red); padding: 2px 7px; border-radius: var(--radius-pill); font-size: 12px; font-weight: 800; }
 
-    .filter-btn {
-      display: flex;
+    .search-box { display: flex; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 11px 14px; box-shadow: var(--shadow-sm); margin-bottom: 14px; }
+    .search-box input { border: none; outline: none; background: transparent; width: 100%; font-size: 13.5px; color: var(--text); font-family: inherit; }
+    .search-box input::placeholder { color: var(--text-muted); }
+
+    /* Parts & Schedules */
+    .parts-stack { display: flex; flex-direction: column; gap: 9px; margin-bottom: 18px; }
+    .part-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 13px 14px; box-shadow: var(--shadow-sm); cursor: pointer; text-align: left; width: 100%; font-family: inherit; }
+    .part-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .part-icon { width: 38px; height: 38px; border-radius: 12px; background: #F4EDE0; display: flex; align-items: center; justify-content: center; font-size: 19px; flex-shrink: 0; }
+    .part-name { font-size: 14.5px; font-weight: 800; color: var(--text); margin-bottom: 2px; }
+    .part-summary { font-size: 12px; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 260px; }
+    .chevron { color: var(--text-muted); font-size: 16px; font-weight: 700; }
+
+    .sched-stack { display: flex; flex-direction: column; gap: 10px; }
+    .sched-card { display: flex; align-items: flex-start; gap: 12px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px; box-shadow: var(--shadow-sm); cursor: pointer; }
+    .sched-card.dday { background: #FFF9F7; border-color: #F2D7D0; }
+    .d-badge { padding: 5px 10px; border-radius: var(--radius-pill); font-size: 11.5px; font-weight: 800; white-space: nowrap; flex-shrink: 0; margin-top: 2px; }
+    .d-badge.dday { background: var(--accent-red); color: #fff; }
+    .d-badge.soon { background: #F3DEC0; color: #8A5416; }
+    .d-badge.later { background: #EFE7D6; color: var(--text-sub); }
+    .sched-main { flex: 1; min-width: 0; }
+    .sched-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+    .sched-title { font-size: 14px; font-weight: 800; line-height: 1.3; }
+    .part-tag { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: var(--radius-pill); background: #F4EDE0; color: var(--text-sub); white-space: nowrap; flex-shrink: 0; }
+    .sched-desc { font-size: 12.5px; color: var(--text-sub); line-height: 1.45; }
+
+    /* Detail & Custom Widgets */
+    .detail-panel { display: none; }
+    .detail-panel.active { display: block; }
+    .home-panel.hidden { display: none; }
+    .detail-header-card { background: var(--hero-bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px; margin-bottom: 14px; box-shadow: var(--shadow-sm); }
+    .detail-item-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px; margin-bottom: 10px; box-shadow: var(--shadow-sm); }
+    .detail-item-title { font-size: 14.5px; font-weight: 800; margin-bottom: 5px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .detail-item-meta { font-size: 12.5px; color: var(--text-sub); line-height: 1.5; }
+
+    /* SpaceX Gauge */
+    .gauge-box { margin-top: 10px; padding: 12px; background: #FBF7EE; border: 1px solid var(--border-soft); border-radius: 12px; }
+    .gauge-row { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+    .gauge-bar-wrap { position: relative; height: 10px; background: #E9DFCC; border-radius: 999px; margin: 14px 0 8px; }
+    .gauge-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: linear-gradient(90deg, #C8553D 0%, #C48228 55%, #388459 100%); }
+    .gauge-marker { position: absolute; top: -5px; width: 4px; height: 20px; background: var(--dark); border-radius: 2px; transform: translateX(-50%); }
+    .gauge-ticks { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); font-weight: 600; }
+
+    /* Coupon Checklist */
+    .coupon-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--border-soft); }
+    .coupon-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .coupon-row.used { opacity: 0.45; text-decoration: line-through; }
+    .coupon-chk { width: 18px; height: 18px; accent-color: var(--dark); cursor: pointer; flex-shrink: 0; }
+
+    /* Lotto Hidden Box */
+    .lotto-toggle-btn { width: 100%; padding: 11px; border-radius: 12px; border: 1px dashed var(--border); background: #FBF7EE; font-family: inherit; font-size: 13px; font-weight: 700; color: var(--text-sub); cursor: pointer; }
+
+    /* Privacy Mask */
+    .masked { filter: blur(5px); user-select: none; }
+
+    /* PIN Modal */
+    .pin-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(245, 239, 228, 0.97);
+      backdrop-filter: blur(8px);
+      z-index: 999;
+      display: none;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      padding: 12px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: var(--shadow-sm);
-      font-family: inherit;
+      padding: 24px;
     }
-
-    .filter-btn.active {
-      background: var(--dark);
-      color: #FFFDF9;
-      border-color: var(--dark);
-    }
-
-    .badge-red {
-      background: var(--accent-red-bg);
-      color: var(--accent-red);
-      padding: 2px 7px;
-      border-radius: var(--radius-pill);
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .search-box {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 11px 14px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 14px;
-    }
-
-    .search-box input {
-      border: none;
-      outline: none;
-      background: transparent;
+    .pin-overlay.open { display: flex; }
+    .pin-box {
       width: 100%;
-      font-size: 13.5px;
-      color: var(--text);
-      font-family: inherit;
-    }
-    .search-box input::placeholder {
-      color: var(--text-muted);
-    }
-
-    /* Parts List */
-    .parts-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      margin-bottom: 18px;
-    }
-
-    .part-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      max-width: 320px;
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 13px 14px;
-      box-shadow: var(--shadow-sm);
-      cursor: pointer;
-      text-align: left;
-      width: 100%;
-      font-family: inherit;
-    }
-
-    .part-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .part-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: #F4EDE0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 19px;
-      flex-shrink: 0;
-    }
-
-    .part-name {
-      font-size: 14.5px;
-      font-weight: 800;
-      color: var(--text);
-      margin-bottom: 2px;
-    }
-
-    .part-summary {
-      font-size: 12px;
-      color: var(--text-sub);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 265px;
-    }
-
-    .chevron {
-      color: var(--text-muted);
-      font-size: 16px;
-      font-weight: 700;
-    }
-
-    /* Schedule Cards */
-    .sched-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .sched-card {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .sched-card.dday {
-      background: #FFF9F7;
-      border-color: #F2D7D0;
-    }
-
-    .d-badge {
-      padding: 5px 10px;
-      border-radius: var(--radius-pill);
-      font-size: 11.5px;
-      font-weight: 800;
-      white-space: nowrap;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    .d-badge.dday {
-      background: var(--accent-red);
-      color: #fff;
-    }
-
-    .d-badge.soon {
-      background: #F3DEC0;
-      color: #8A5416;
-    }
-
-    .d-badge.later {
-      background: #EFE7D6;
-      color: var(--text-sub);
-    }
-
-    .sched-main {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .sched-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
-
-    .sched-title {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--text);
-      line-height: 1.3;
-    }
-
-    .part-tag {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: var(--radius-pill);
-      background: #F4EDE0;
-      color: var(--text-sub);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .sched-desc {
-      font-size: 12.5px;
-      color: var(--text-sub);
-      line-height: 1.45;
-    }
-
-    /* Part Detail View */
-    .detail-panel {
-      display: none;
-    }
-    .detail-panel.active {
-      display: block;
-    }
-    .home-panel.hidden {
-      display: none;
-    }
-
-    .detail-header-card {
-      background: var(--hero-bg);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 18px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .detail-item-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      margin-bottom: 10px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .detail-item-title {
-      font-size: 14.5px;
-      font-weight: 800;
-      margin-bottom: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .detail-item-meta {
-      font-size: 12.5px;
-      color: var(--text-sub);
-      line-height: 1.5;
-    }
-
-    .empty-state {
+      padding: 24px 20px;
       text-align: center;
-      padding: 28px 16px;
-      color: var(--text-muted);
-      font-size: 13px;
-      background: var(--card);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius-md);
+      box-shadow: 0 12px 32px rgba(35, 29, 23, 0.12);
     }
+    .pin-input {
+      width: 140px;
+      font-size: 24px;
+      letter-spacing: 8px;
+      text-align: center;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin: 14px auto;
+      display: block;
+      font-family: inherit;
+      background: #FBF7EE;
+    }
+    .pin-btn-row { display: flex; gap: 8px; justify-content: center; margin-top: 8px; }
+    .empty-state { text-align: center; padding: 28px 16px; color: var(--text-muted); font-size: 13px; background: var(--card); border: 1px dashed var(--border); border-radius: var(--radius-md); }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <!-- Top Header -->
     <header class="top-header">
       <div class="brand">
         <img src="assets/avatar.png" alt="천일" class="brand-avatar" />
@@ -893,35 +404,21 @@
           <div class="brand-sub">성주오피스 · 5개 파트</div>
         </div>
       </div>
-      <div class="status-pill">
-        <span class="dot dot-green"></span>
-        <span>12.01 · 09:25</span>
+      <div class="header-actions">
+        <button class="icon-btn" id="btnMask" title="금액·민감정보 가리기" onclick="toggleMask()">👁️</button>
+        <button class="icon-btn" id="btnPin" title="PIN 잠금 설정/해제" onclick="openPinSettings()">🔒</button>
+        <div class="status-pill">
+          <span class="dot dot-green"></span>
+          <span id="updatedAtText">12.01</span>
+        </div>
       </div>
     </header>
 
-    <!-- Nav Tabs -->
     <nav class="nav-tabs" id="navTabs"></nav>
 
-    <!-- Home Panel -->
     <main class="home-panel" id="homePanel">
-      <!-- Hero Workspace -->
-      <section class="hero-card">
-        <div class="eyebrow">— WORKSPACE</div>
-        <h1 class="hero-title">
-          성주님, 오늘은 <span class="hero-highlight">쿠팡 체험단·만료 쿠폰</span>부터 챙겨요
-        </h1>
-        <p class="hero-desc">
-          12/01 아침 쇼핑 혜택 +119원·쿠폰 22장 수령과 핫딜헌터 2건 응모를 마쳤어요.
-          SpaceX는 $137.92(+2.80%) 구간이고, 오후 3시 55분 쿠팡 체험단 오픈과 밤 만료 쿠폰 9장을 함께 확인해요.
-        </p>
-        <div class="hero-chips">
-          <span class="stat-chip"><span class="dot dot-green"></span> 5 가동 파트</span>
-          <span class="stat-chip"><span class="dot dot-red"></span> 3 오늘 마감</span>
-          <span class="stat-chip"><span class="dot dot-amber"></span> 33 무료응모 누적</span>
-        </div>
-      </section>
+      <section class="hero-card" id="heroCard"></section>
 
-      <!-- Office Map -->
       <section class="card-box">
         <div class="card-top-row">
           <span class="card-label">OFFICE MAP · 5 ROOMS</span>
@@ -930,7 +427,7 @@
         <div class="map-wrap">
           <img src="assets/office-map.png" alt="성주오피스 맵" class="map-img" />
           <button class="map-pin" style="top: 10%; left: 6%;" onclick="selectTab('invest')">
-            🚀 투자·재테크 <span class="pin-badge good">+2.8%</span>
+            🚀 투자·재테크 <span class="pin-badge good" id="pinInvestBadge">+2.8%</span>
             <span class="pin-dot dot-green"></span>
           </button>
           <button class="map-pin" style="top: 10%; right: 6%;" onclick="selectTab('apply')">
@@ -952,43 +449,12 @@
         </div>
       </section>
 
-      <!-- Today Achievements -->
       <div class="section-head">
         <div class="section-title">🏆 오늘 성과 <span class="count-pill">4</span></div>
-        <div class="section-sub">12월 1일 오전 9시 기준 실제 완료</div>
+        <div class="section-sub">실제 완료된 것만</div>
       </div>
-      <section class="ach-grid">
-        <div class="ach-card">
-          <div class="ach-icon">💰</div>
-          <div>
-            <div class="ach-title">네이버페이 +79원</div>
-            <div class="ach-desc">N클릭 5건 + 둘러보기 4건 · 잔액 843원</div>
-          </div>
-        </div>
-        <div class="ach-card">
-          <div class="ach-icon">🎁</div>
-          <div>
-            <div class="ach-title">쇼핑·쿠폰 22장</div>
-            <div class="ach-desc">G마켓 +20원 · 무신사 +20원 · 카카오 3장</div>
-          </div>
-        </div>
-        <div class="ach-card">
-          <div class="ach-icon">🎯</div>
-          <div>
-            <div class="ach-title">핫딜헌터 2건 응모</div>
-            <div class="ach-desc">독서IN·원주시 완료 · 누적 33건</div>
-          </div>
-        </div>
-        <div class="ach-card">
-          <div class="ach-icon">☀️</div>
-          <div>
-            <div class="ach-title">모닝콜·브리핑 완료</div>
-            <div class="ach-desc">05:30 수신(2분 3초) · 07:34 스캔</div>
-          </div>
-        </div>
-      </section>
+      <section class="ach-grid" id="achGrid"></section>
 
-      <!-- Quick Services -->
       <div class="section-head">
         <div class="section-title">🔗 자주 쓰는 서비스</div>
         <div class="section-sub">탭해서 바로 열기</div>
@@ -1004,247 +470,170 @@
         <a class="service-chip" href="https://finance.yahoo.com/quote/SPCX" target="_blank" rel="noopener">🚀 SPCX 시세</a>
       </section>
 
-      <!-- Today's Routine -->
-      <section class="routine-card">
-        <div class="card-top-row" style="margin-bottom: 6px;">
-          <span class="card-label">🕒 TODAY'S ROUTINE</span>
-          <span class="card-hint" style="font-weight: 700; color: var(--text-sub);">5/8 완료</span>
-        </div>
-        <div class="routine-track">
-          <div class="routine-step done">
-            <div class="step-node">✓</div>
-            <div class="step-time">05:30</div>
-            <div class="step-name">모닝콜</div>
-          </div>
-          <div class="routine-step done">
-            <div class="step-node">✓</div>
-            <div class="step-time">07:00</div>
-            <div class="step-name">쇼핑·혜택</div>
-          </div>
-          <div class="routine-step done">
-            <div class="step-node">✓</div>
-            <div class="step-time">07:15</div>
-            <div class="step-name">핫딜헌터</div>
-          </div>
-          <div class="routine-step done">
-            <div class="step-node">✓</div>
-            <div class="step-time">08:15</div>
-            <div class="step-name">정부24</div>
-          </div>
-          <div class="routine-step done">
-            <div class="step-node">✓</div>
-            <div class="step-time">09:00</div>
-            <div class="step-name">SpaceX</div>
-          </div>
-          <div class="routine-step now">
-            <div class="step-node"></div>
-            <div class="step-time">14:00</div>
-            <div class="step-name">브랜드뽑기</div>
-            <div class="step-status">대기</div>
-          </div>
-          <div class="routine-step">
-            <div class="step-node"></div>
-            <div class="step-time">15:55</div>
-            <div class="step-name">쿠팡체험단</div>
-          </div>
-          <div class="routine-step">
-            <div class="step-node"></div>
-            <div class="step-time">23:59</div>
-            <div class="step-name">쿠폰만료</div>
-          </div>
-        </div>
-        <div class="routine-footer">
-          <span class="dot dot-amber"></span>
-          <span>다음 14:00 네이버페이 브랜드뽑기 · 15:55 쿠팡 체험단</span>
-        </div>
-      </section>
+      <section class="routine-card" id="routineCard"></section>
+      <section class="briefing-card" id="briefingCard" onclick="toggleBriefing()"></section>
 
-      <!-- Today's Briefing -->
-      <section class="briefing-card" id="briefingCard" onclick="toggleBriefing()">
-        <div class="briefing-head">
-          <div class="briefing-left">
-            <div class="briefing-icon">📰</div>
-            <div>
-              <div class="briefing-title">오늘의 브리핑</div>
-              <div class="briefing-preview">초미세먼지 나쁨 · 코스피 5,221(+6.2%) · SPCX $137.92</div>
-            </div>
-          </div>
-          <div class="briefing-date">12.01 <span>▾</span></div>
-        </div>
-        <div class="briefing-body">
-          <ul class="briefing-list">
-            <li><strong>날씨·대기</strong> 논현·신흥동 현재 7°C / 최고 12°C · 초미세먼지 나쁨(마스크 권장)</li>
-            <li><strong>증시·SpaceX</strong> 코스피 5,221.17(+6.21%) · SPCX 직전 종가 $137.92(+3.24%, 테슬라 합병 논의 지속)</li>
-            <li><strong>교통·일정</strong> 철도노조 준법투쟁 지연 주의 · 200적금(카뱅) 자동이체일</li>
-            <li><strong>전시·문화</strong> 인천시립박물관 〈음악도시 인천〉 정상 운영 (09:00~18:00, 무료)</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- Filter & Search -->
       <div class="filter-row">
         <button class="filter-btn active" id="btnAllParts" onclick="setFilterMode('all')">🏢 전체 파트</button>
-        <button class="filter-btn" id="btnPendingOnly" onclick="setFilterMode('pending')">📌 확인·대기 <span class="badge-red" id="pendingCountBadge">6</span></button>
+        <button class="filter-btn" id="btnPendingOnly" onclick="setFilterMode('pending')">📌 확인·대기 <span class="badge-red" id="pendingCountBadge">0</span></button>
       </div>
       <div class="search-box">
         <span>🔍</span>
         <input type="text" id="searchInput" placeholder="제목·메모로 검색 (쿠폰, SpaceX, 로또, 설문...)" oninput="renderPartsAndSchedules()" />
       </div>
 
-      <!-- 5 Parts Overview -->
       <div class="section-head">
         <div class="section-title">5개 파트 한눈에</div>
         <div class="section-sub">탭하면 상세</div>
       </div>
       <section class="parts-stack" id="partsStack"></section>
 
-      <!-- Upcoming Schedules -->
       <div class="section-head">
-        <div class="section-title">다가오는 일정 <span class="count-pill" id="schedCountPill">6</span></div>
-        <div class="section-sub">12.01 기준</div>
+        <div class="section-title">다가오는 일정 <span class="count-pill" id="schedCountPill">0</span></div>
+        <div class="section-sub" id="schedDateSub">12.01 기준</div>
       </div>
       <section class="sched-stack" id="schedStack"></section>
     </main>
 
-    <!-- Part Detail Panel -->
     <section class="detail-panel" id="detailPanel"></section>
   </div>
 
+  <!-- PIN Lock Modal -->
+  <div class="pin-overlay" id="pinOverlay">
+    <div class="pin-box">
+      <div style="font-size: 28px; margin-bottom: 6px;">🔒</div>
+      <div id="pinModalTitle" style="font-size: 17px; font-weight: 800;">SJ Office 잠금</div>
+      <div id="pinModalDesc" style="font-size: 12.5px; color: var(--text-sub); margin-top: 4px;">4자리 PIN을 입력해 주세요</div>
+      <input type="password" inputmode="numeric" maxlength="4" class="pin-input" id="pinInput" placeholder="••••" />
+      <div id="pinError" style="font-size: 12px; color: var(--accent-red); min-height: 18px;"></div>
+      <div class="pin-btn-row" id="pinBtnRow"></div>
+    </div>
+  </div>
+
   <script>
-    const PARTS = [
-      {
-        id: 'benefits',
-        icon: '🎁',
-        name: '혜택·쇼핑',
-        summary: '오늘 +119원·쿠폰 22장 · 밤 만료 9장 · 쿠팡체험단 15:55',
-        pending: true,
-        items: [
-          { title: '네이버페이 포인트', badge: '잔액 843원', desc: '12/1 1차 +79원(N클릭 5건·둘러보기 4건). 14:00 브랜드뽑기 및 숨은 클릭·체류 추가 점검 진행 중.' },
-          { title: 'G마켓 · 유독 · 다이소 · 올리브영', badge: '오늘 만료 9장', desc: 'G마켓 +20원(3,866원)·오늘 23:59 만료 쿠폰 8장 / 컬리N마트 5% 쿠폰 오늘 만료 / 다이소 743P / 올리브영 CJ ONE 3,541P.' },
-          { title: '무신사 적립금·무신사머니', badge: '확인 대기', desc: '스냅 좋아요 +20원(적립금 200원). 만료임박 쿠폰 3장(12/2 16:48). 무신사머니 가입 여부 선택 대기.' },
-          { title: '카카오 선물하기', badge: '선택 대기', desc: '받은선물 2건(투썸 케이크 D-49, 메가커피 D-328). 위시나우 무료 쿠폰 3장 수령. 체험단 제외 후 유지 여부 확인 대기.' },
-          { title: '쿠팡 체험단 오픈 알림', badge: '오늘 15:55', desc: '매주 화요일 15:55 모니터링 가동, 오픈 즉시 전화 알림.' }
-        ]
-      },
-      {
-        id: 'apply',
-        icon: '🎯',
-        name: '무료응모',
-        summary: '핫딜헌터 누적 33건(오늘 2건) · ddalkak.work 16건 선별 대기',
-        pending: true,
-        items: [
-          { title: '핫딜헌터 9차 완료 (12/1)', badge: '누적 33건', desc: '독서IN 만족도 조사(메가커피 50명), 원주시 누리집 설문(커피 50명) 2건 응모 완료.' },
-          { title: 'ddalkak.work 교차 검증', badge: '16건 대기', desc: '로그인 불필요 42건 중 기응모·지역한정 제외 16건 선별. 직업·의견 문항 확인 후 바로 응모 예정.' },
-          { title: '로또 제1252회', badge: '질문 시 보고', desc: '5게임(5,000원) 구매 완료, 예치금 18,800원. 당첨 결과는 성주 님이 물으실 때 확인·보고.' }
-        ]
-      },
-      {
-        id: 'invest',
-        icon: '🚀',
-        name: '투자·재테크',
-        summary: 'SpaceX $137.92 (+2.80%) · 12/8 락업 해제 · 합병 논의',
-        pending: false,
-        items: [
-          { title: 'SpaceX (SPCX) 보유 현황', badge: '13.359주', desc: '평단 $134.16 · 원화 잔고 991,618원. 11/30 종가 $137.92(+3.24%)로 수익권 유지.' },
-          { title: '경보 규칙', badge: '00~09시 무음', desc: '+10%($147.58) 도달 시 절반 익절 전화 / $120·$110·$105·$100 하한 경보 가동 / 00:00~08:59 전화 금지.' },
-          { title: '주요 일정', badge: '12/3 · 12/8', desc: '12/3 테슬라 주총(SpaceX 합병 논의 주목), 12/8 보호예수 해제 물량 체크.' }
-        ]
-      },
-      {
-        id: 'life',
-        icon: '🏠',
-        name: '이사·생활',
-        summary: '솔빛주공1차 12월 금리 비교표 예정 · 정부24 매일 점검',
-        pending: true,
-        items: [
-          { title: '솔빛마을주공1차 매매 이사', badge: '내년 초 목표', desc: '전용 60㎡, 연봉 5,500만 원 기준 최소 자기자금 약 8,000만 원 계산 완료. 12월 중 실제 금리 비교표 작성 예정.' },
-          { title: '정부24 혜택알리미', badge: '매일 08:15', desc: '12/1 점검 완료(신규 해당 없음). 근로자 휴양콘도 지원 등 28건 기록 유지.' },
-          { title: '12/1 캘린더 일정', badge: '오늘', desc: '200적금(카뱅) 자동이체 예정.' }
-        ]
-      },
-      {
-        id: 'routine',
-        icon: '⚽',
-        name: '스포츠·루틴',
-        summary: '평일 05:30 모닝콜 · 매일 07:32 아침 스캔 · 축구 분석 대기',
-        pending: false,
-        items: [
-          { title: '평일 모닝콜', badge: '05:30', desc: '날씨·일정·SpaceX·증시·국내뉴스 + 오늘의 운세 3가지(재물·직장·연애) 한 호흡 전달.' },
-          { title: '축구 경기 분석', badge: '요청 시만', desc: '통화 중 성주 님이 먼저 꺼내실 때만 구두로 분석 전달(채팅 기록·결과 선공개 금지 준수).' }
-        ]
-      }
-    ];
-
-    const SCHEDULES = [
-      {
-        dBadge: 'D-DAY',
-        dType: 'dday',
-        title: '쿠팡 체험단 오픈 확인 (15:55)',
-        partId: 'benefits',
-        partName: '혜택·쇼핑',
-        desc: '12.01 15:55 모니터링 · 오픈 확인 시 즉시 전화 알림',
-        pending: true
-      },
-      {
-        dBadge: 'D-DAY',
-        dType: 'dday',
-        title: '오늘 밤 23:59 만료 쿠폰 9장',
-        partId: 'benefits',
-        partName: '혜택·쇼핑',
-        desc: 'G마켓 무료 쿠폰 8장 + 네이버페이 컬리N마트 5% 멤버십 쿠폰 오늘 소멸',
-        pending: true
-      },
-      {
-        dBadge: 'D-DAY',
-        dType: 'dday',
-        title: '네이버페이 14:00 브랜드뽑기 · 200적금',
-        partId: 'benefits',
-        partName: '혜택·쇼핑',
-        desc: '14:00 선착순 브랜드뽑기 오픈 · 카뱅 200적금 자동이체일',
-        pending: true
-      },
-      {
-        dBadge: 'D-1',
-        dType: 'soon',
-        title: '무신사 만료임박 쿠폰 3장 마감',
-        partId: 'benefits',
-        partName: '혜택·쇼핑',
-        desc: '12.02 16:48 마감 · 무신사머니 가입 여부 선택 대기 중',
-        pending: true
-      },
-      {
-        dBadge: 'D-2',
-        dType: 'soon',
-        title: '테슬라 주총 · SpaceX 합병 이슈 체크',
-        partId: 'invest',
-        partName: '투자·재테크',
-        desc: '12.03 테슬라 연례 주총 전후 합병 합의 보도 및 주가 변동 주시',
-        pending: false
-      },
-      {
-        dBadge: 'D-7',
-        dType: 'later',
-        title: 'SpaceX 180일 보호예수 해제',
-        partId: 'invest',
-        partName: '투자·재테크',
-        desc: '12.08 락업 해제 물량 출회 여부 및 추가 매수·분할 익절 구간 점검',
-        pending: false
-      }
-    ];
-
+    let DATA = null;
     let currentTab = 'office';
     let filterMode = 'all';
+    let isMasked = localStorage.getItem('sj_masked') === '1';
+    let usedCoupons = JSON.parse(localStorage.getItem('sj_used_coupons') || '{}');
+    let lottoRevealed = false;
+    let pinMode = 'unlock';
+
+    async function sha256(text) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function checkInitialPin() {
+      const savedHash = localStorage.getItem('sj_pin_hash');
+      document.getElementById('btnPin').classList.toggle('active', !!savedHash);
+      if (savedHash && sessionStorage.getItem('sj_unlocked') !== '1') {
+        pinMode = 'unlock';
+        showPinModal('SJ Office 잠금', '설정한 4자리 PIN을 입력해 주세요', false);
+      }
+    }
+
+    function showPinModal(title, desc, showCancel) {
+      document.getElementById('pinModalTitle').textContent = title;
+      document.getElementById('pinModalDesc').textContent = desc;
+      document.getElementById('pinInput').value = '';
+      document.getElementById('pinError').textContent = '';
+      const row = document.getElementById('pinBtnRow');
+      row.innerHTML = (showCancel ? `<button class="nav-tab" onclick="closePinModal()">취소</button>` : '') +
+        `<button class="nav-tab active" onclick="submitPin()">확인</button>` +
+        (pinMode === 'manage' ? `<button class="nav-tab" style="color:var(--accent-red);" onclick="removePin()">잠금 해제</button>` : '');
+      document.getElementById('pinOverlay').classList.add('open');
+      setTimeout(() => document.getElementById('pinInput').focus(), 100);
+    }
+
+    function closePinModal() {
+      document.getElementById('pinOverlay').classList.remove('open');
+    }
+
+    function openPinSettings() {
+      const savedHash = localStorage.getItem('sj_pin_hash');
+      if (savedHash) {
+        pinMode = 'manage';
+        showPinModal('PIN 잠금 관리', '새 4자리 PIN으로 바꾸거나 잠금을 해제할 수 있어요', true);
+      } else {
+        pinMode = 'set';
+        showPinModal('4자리 PIN 설정', '이 기기에서 열 때 사용할 4자리 숫자를 입력하세요', true);
+      }
+    }
+
+    async function submitPin() {
+      const val = document.getElementById('pinInput').value.trim();
+      if (!/^\d{4}$/.test(val)) {
+        document.getElementById('pinError').textContent = '숫자 4자리를 입력해 주세요.';
+        return;
+      }
+      const hash = await sha256(val);
+      if (pinMode === 'unlock') {
+        if (hash === localStorage.getItem('sj_pin_hash')) {
+          sessionStorage.setItem('sj_unlocked', '1');
+          closePinModal();
+        } else {
+          document.getElementById('pinError').textContent = 'PIN이 일치하지 않아요.';
+        }
+      } else {
+        localStorage.setItem('sj_pin_hash', hash);
+        sessionStorage.setItem('sj_unlocked', '1');
+        document.getElementById('btnPin').classList.add('active');
+        closePinModal();
+      }
+    }
+
+    function removePin() {
+      localStorage.removeItem('sj_pin_hash');
+      sessionStorage.removeItem('sj_unlocked');
+      document.getElementById('btnPin').classList.remove('active');
+      closePinModal();
+    }
+
+    function toggleMask() {
+      isMasked = !isMasked;
+      localStorage.setItem('sj_masked', isMasked ? '1' : '0');
+      document.getElementById('btnMask').classList.toggle('active', isMasked);
+      renderAll();
+    }
+
+    function maskClass() { return isMasked ? 'masked' : ''; }
+
+    function toggleCoupon(id) {
+      usedCoupons[id] = !usedCoupons[id];
+      localStorage.setItem('sj_used_coupons', JSON.stringify(usedCoupons));
+      renderDetail('benefits');
+    }
+
+    async function init() {
+      document.getElementById('btnMask').classList.toggle('active', isMasked);
+      checkInitialPin();
+      const res = await fetch('data.json?t=' + Date.now());
+      DATA = await res.json();
+      renderAll();
+    }
+
+    function renderAll() {
+      if (!DATA) return;
+      document.getElementById('updatedAtText').textContent = DATA.updatedAt;
+      document.getElementById('pinInvestBadge').textContent = DATA.spacex.changePct;
+      renderTabs();
+      renderHero();
+      renderAchievements();
+      renderRoutine();
+      renderBriefing();
+      renderPartsAndSchedules();
+      if (currentTab !== 'office') renderDetail(currentTab);
+    }
 
     function renderTabs() {
       const nav = document.getElementById('navTabs');
       const tabs = [
         { id: 'office', label: '🏢 오피스' },
-        ...PARTS.map(p => ({ id: p.id, label: `${p.icon} ${p.name}` }))
+        ...DATA.parts.map(p => ({ id: p.id, label: `${p.icon} ${p.name}` }))
       ];
       nav.innerHTML = tabs.map(t => `
-        <button class="nav-tab ${currentTab === t.id ? 'active' : ''}" onclick="selectTab('${t.id}')">
-          ${t.label}
-        </button>
+        <button class="nav-tab ${currentTab === t.id ? 'active' : ''}" onclick="selectTab('${t.id}')">${t.label}</button>
       `).join('');
     }
 
@@ -1265,45 +654,69 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function renderDetail(partId) {
-      const part = PARTS.find(p => p.id === partId);
-      if (!part) return;
-      const relatedScheds = SCHEDULES.filter(s => s.partId === partId);
-      const detail = document.getElementById('detailPanel');
-      detail.innerHTML = `
-        <div class="detail-header-card">
-          <div class="eyebrow">— ${part.icon} PART DETAIL</div>
-          <h2 class="hero-title" style="font-size: 20px; margin-bottom: 6px;">${part.name}</h2>
-          <p class="hero-desc" style="margin-bottom: 12px;">${part.summary}</p>
-          <button class="nav-tab" onclick="selectTab('office')">← 오피스 홈으로</button>
+    function renderHero() {
+      const h = DATA.hero;
+      document.getElementById('heroCard').innerHTML = `
+        <div class="eyebrow">— WORKSPACE</div>
+        <h1 class="hero-title">${h.headlineBefore}<span class="hero-highlight">${h.headlineHighlight}</span>${h.headlineAfter}</h1>
+        <p class="hero-desc">${h.description}</p>
+        <div class="hero-chips">
+          ${h.chips.map(c => `<span class="stat-chip"><span class="dot dot-${c.dot}"></span> ${c.label}</span>`).join('')}
         </div>
-        ${part.items.map(it => `
-          <div class="detail-item-card">
-            <div class="detail-item-title">
-              <span>${it.title}</span>
-              <span class="part-tag">${it.badge}</span>
+      `;
+    }
+
+    function renderAchievements() {
+      document.getElementById('achGrid').innerHTML = DATA.achievements.map(a => `
+        <div class="ach-card">
+          <div class="ach-icon">${a.icon}</div>
+          <div>
+            <div class="ach-title">${a.title}</div>
+            <div class="ach-desc ${maskClass()}">${a.desc}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderRoutine() {
+      const r = DATA.routine;
+      document.getElementById('routineCard').innerHTML = `
+        <div class="card-top-row" style="margin-bottom: 6px;">
+          <span class="card-label">🕒 TODAY'S ROUTINE</span>
+          <span class="card-hint" style="font-weight: 700; color: var(--text-sub);">${r.progress}</span>
+        </div>
+        <div class="routine-track">
+          ${r.steps.map(s => `
+            <div class="routine-step ${s.state}">
+              <div class="step-node">${s.state === 'done' ? '✓' : ''}</div>
+              <div class="step-time">${s.time}</div>
+              <div class="step-name">${s.name}</div>
+              ${s.statusText ? `<div class="step-status">${s.statusText}</div>` : ''}
             </div>
-            <div class="detail-item-meta">${it.desc}</div>
+          `).join('')}
+        </div>
+        <div class="routine-footer"><span class="dot dot-amber"></span><span>${r.nextNote}</span></div>
+      `;
+    }
+
+    function renderBriefing() {
+      const b = DATA.briefing;
+      document.getElementById('briefingCard').innerHTML = `
+        <div class="briefing-head">
+          <div class="briefing-left">
+            <div class="briefing-icon">📰</div>
+            <div>
+              <div class="briefing-title">오늘의 브리핑</div>
+              <div class="briefing-preview">${b.preview}</div>
+            </div>
           </div>
-        `).join('')}
-        ${relatedScheds.length ? `
-          <div class="section-head">
-            <div class="section-title">관련 다가오는 일정 <span class="count-pill">${relatedScheds.length}</span></div>
-          </div>
-          <div class="sched-stack">
-            ${relatedScheds.map(s => `
-              <div class="sched-card ${s.dType === 'dday' ? 'dday' : ''}">
-                <span class="d-badge ${s.dType}">${s.dBadge}</span>
-                <div class="sched-main">
-                  <div class="sched-top">
-                    <div class="sched-title">${s.title}</div>
-                  </div>
-                  <div class="sched-desc">${s.desc}</div>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        ` : ''}
+          <div class="briefing-date">${b.date} <span>▾</span></div>
+        </div>
+        <div class="briefing-body">
+          <ul class="briefing-list">
+            ${b.items.map(i => `<li><strong>${i.label}</strong> ${i.text}</li>`).join('')}
+          </ul>
+        </div>
       `;
     }
 
@@ -1320,16 +733,13 @@
 
     function renderPartsAndSchedules() {
       const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-
-      const filteredParts = PARTS.filter(p => {
+      const filteredParts = DATA.parts.filter(p => {
         if (filterMode === 'pending' && !p.pending) return false;
         if (!q) return true;
-        const text = `${p.name} ${p.summary} ${p.items.map(i => i.title + ' ' + i.desc).join(' ')}`.toLowerCase();
-        return text.includes(q);
+        return `${p.name} ${p.summary} ${p.items.map(i => i.title + ' ' + i.desc).join(' ')}`.toLowerCase().includes(q);
       });
 
-      const partsStack = document.getElementById('partsStack');
-      partsStack.innerHTML = filteredParts.length ? filteredParts.map(p => `
+      document.getElementById('partsStack').innerHTML = filteredParts.length ? filteredParts.map(p => `
         <button class="part-row" onclick="selectTab('${p.id}')">
           <div class="part-left">
             <div class="part-icon">${p.icon}</div>
@@ -1342,18 +752,17 @@
         </button>
       `).join('') : '<div class="empty-state">조건에 맞는 파트가 없어요.</div>';
 
-      const filteredScheds = SCHEDULES.filter(s => {
+      const filteredScheds = DATA.schedules.filter(s => {
         if (filterMode === 'pending' && !s.pending) return false;
         if (!q) return true;
         return `${s.title} ${s.desc} ${s.partName}`.toLowerCase().includes(q);
       });
 
       document.getElementById('schedCountPill').textContent = filteredScheds.length;
-      document.getElementById('pendingCountBadge').textContent = SCHEDULES.filter(s => s.pending).length;
+      document.getElementById('pendingCountBadge').textContent = DATA.schedules.filter(s => s.pending).length;
 
-      const schedStack = document.getElementById('schedStack');
-      schedStack.innerHTML = filteredScheds.length ? filteredScheds.map(s => `
-        <div class="sched-card ${s.dType === 'dday' ? 'dday' : ''}" onclick="selectTab('${s.partId}')" style="cursor: pointer;">
+      document.getElementById('schedStack').innerHTML = filteredScheds.length ? filteredScheds.map(s => `
+        <div class="sched-card ${s.dType === 'dday' ? 'dday' : ''}" onclick="selectTab('${s.partId}')">
           <span class="d-badge ${s.dType}">${s.dBadge}</span>
           <div class="sched-main">
             <div class="sched-top">
@@ -1366,8 +775,139 @@
       `).join('') : '<div class="empty-state">조건에 맞는 일정이 없어요.</div>';
     }
 
-    renderTabs();
-    renderPartsAndSchedules();
+    function renderDetail(partId) {
+      const part = DATA.parts.find(p => p.id === partId);
+      if (!part) return;
+      const relatedScheds = DATA.schedules.filter(s => s.partId === partId);
+      let extraHtml = '';
+
+      if (partId === 'invest') {
+        const sp = DATA.spacex;
+        const pctPos = Math.max(0, Math.min(100, ((sp.price - 100) / (sp.targetProfit - 100)) * 100));
+        const avgPos = ((sp.avgCost - 100) / (sp.targetProfit - 100)) * 100;
+        extraHtml = `
+          <div class="detail-item-card">
+            <div class="detail-item-title">
+              <span>🚀 SpaceX (SPCX) 수익 게이지</span>
+              <span class="part-tag" style="color:var(--accent-green);">${sp.changePct}</span>
+            </div>
+            <div class="detail-item-meta ${maskClass()}">보유 ${sp.shares} · 평단 $${sp.avgCost} · 원화 잔고 ${sp.cashKrw}</div>
+            <div class="gauge-box">
+              <div class="gauge-row">
+                <span>현재 $${sp.price}</span>
+                <span style="color:var(--accent-green);">목표 +10% ($${sp.targetProfit})</span>
+              </div>
+              <div class="gauge-bar-wrap">
+                <div class="gauge-fill" style="width:${pctPos.toFixed(1)}%;"></div>
+                <div class="gauge-marker" style="left:${avgPos.toFixed(1)}%;" title="평단 $${sp.avgCost}"></div>
+              </div>
+              <div class="gauge-ticks">
+                <span>하한 $100~$120</span>
+                <span>평단 $${sp.avgCost}</span>
+                <span>절반익절 $${sp.targetProfit}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (partId === 'benefits') {
+        extraHtml = `
+          <div class="detail-item-card">
+            <div class="detail-item-title">
+              <span>🎫 기프티콘·쿠폰 만료 카운트다운</span>
+              <span class="part-tag">사용 체크</span>
+            </div>
+            ${DATA.coupons.map(c => `
+              <label class="coupon-row ${usedCoupons[c.id] ? 'used' : ''}">
+                <input type="checkbox" class="coupon-chk" ${usedCoupons[c.id] ? 'checked' : ''} onchange="toggleCoupon('${c.id}')" />
+                <span class="d-badge ${c.dType}" style="padding:3px 7px; font-size:10.5px;">${c.dDay}</span>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-size:13px; font-weight:700;">[${c.platform}] ${c.title}</div>
+                  <div style="font-size:11.5px; color:var(--text-muted);">만료: ${c.expire}</div>
+                </div>
+              </label>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      if (partId === 'life') {
+        const mv = DATA.moving;
+        extraHtml = `
+          <div class="detail-item-card">
+            <div class="detail-item-title">
+              <span>🏠 솔빛주공1차 이사·자금 트래커</span>
+              <span class="part-tag">${mv.targetTime}</span>
+            </div>
+            <div class="detail-item-meta">
+              <div><strong>목표 단지</strong> ${mv.targetComplex}</div>
+              <div class="${maskClass()}"><strong>최소 자기자금</strong> ${mv.minCashNeeded} (${mv.incomeBase})</div>
+              <div class="${maskClass()}"><strong>기존 대출</strong> ${mv.creditLoan}</div>
+              <div><strong>다음 단계</strong> ${mv.nextStep}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (partId === 'apply') {
+        const lt = DATA.lotto;
+        extraHtml = `
+          <div class="detail-item-card">
+            <div class="detail-item-title">
+              <span>🍀 로또 보관함</span>
+              <span class="part-tag">비공개 원칙</span>
+            </div>
+            ${lottoRevealed ? `
+              <div class="detail-item-meta ${maskClass()}">
+                <div><strong>회차</strong> ${lt.round}</div>
+                <div><strong>내역</strong> ${lt.games} · ${lt.deposit}</div>
+                <div style="color:var(--text-muted); margin-top:4px;">${lt.note}</div>
+              </div>
+            ` : `
+              <button class="lotto-toggle-btn" onclick="lottoRevealed=true; renderDetail('apply');">눌러서 1252회 내역 확인하기</button>
+            `}
+          </div>
+        `;
+      }
+
+      document.getElementById('detailPanel').innerHTML = `
+        <div class="detail-header-card">
+          <div class="eyebrow">— ${part.icon} PART DETAIL</div>
+          <h2 class="hero-title" style="font-size: 20px; margin-bottom: 6px;">${part.name}</h2>
+          <p class="hero-desc" style="margin-bottom: 12px;">${part.summary}</p>
+          <button class="nav-tab" onclick="selectTab('office')">← 오피스 홈으로</button>
+        </div>
+        ${extraHtml}
+        ${part.items.map(it => `
+          <div class="detail-item-card">
+            <div class="detail-item-title">
+              <span>${it.title}</span>
+              <span class="part-tag">${it.badge}</span>
+            </div>
+            <div class="detail-item-meta ${maskClass()}">${it.desc}</div>
+          </div>
+        `).join('')}
+        ${relatedScheds.length ? `
+          <div class="section-head">
+            <div class="section-title">관련 다가오는 일정 <span class="count-pill">${relatedScheds.length}</span></div>
+          </div>
+          <div class="sched-stack">
+            ${relatedScheds.map(s => `
+              <div class="sched-card ${s.dType === 'dday' ? 'dday' : ''}">
+                <span class="d-badge ${s.dType}">${s.dBadge}</span>
+                <div class="sched-main">
+                  <div class="sched-top"><div class="sched-title">${s.title}</div></div>
+                  <div class="sched-desc">${s.desc}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+      `;
+    }
+
+    init();
   </script>
 </body>
 </html>

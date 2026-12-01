@@ -1,0 +1,17 @@
+{
+  "name": "SJ Office · 성주오피스",
+  "short_name": "SJ Office",
+  "description": "김성주 님 전용 개인 비서 대시보드",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F5EFE4",
+  "theme_color": "#F5EFE4",
+  "icons": [
+    {
+      "src": "assets/avatar.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

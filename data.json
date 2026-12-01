@@ -1,0 +1,145 @@
+{
+  "updatedAt": "12.01 · 09:38",
+  "hero": {
+    "headlineBefore": "성주님, 오늘은 ",
+    "headlineHighlight": "쿠팡 체험단·만료 쿠폰",
+    "headlineAfter": "부터 챙겨요",
+    "description": "12/01 아침 쇼핑 혜택 +122원(네이버페이 추가 +3원 포함)·쿠폰 22장 수령과 핫딜헌터 2건 응모를 마쳤어요. SpaceX는 $137.92(+2.80%) 구간이고, 15:55 쿠팡 체험단 오픈과 밤 만료 쿠폰 9장을 함께 확인해요.",
+    "chips": [
+      { "dot": "green", "label": "5 가동 파트" },
+      { "dot": "red", "label": "3 오늘 마감" },
+      { "dot": "amber", "label": "33 무료응모 누적" }
+    ]
+  },
+  "achievements": [
+    { "icon": "💰", "title": "네이버페이 +82원", "desc": "07시 +79원 + 09시 +3원 · 잔액 846원" },
+    { "icon": "🎁", "title": "쇼핑·쿠폰 22장", "desc": "G마켓 +20원 · 무신사 +20원 · 카카오 3장" },
+    { "icon": "🎯", "title": "핫딜헌터 2건 응모", "desc": "독서IN·원주시 완료 · 누적 33건" },
+    { "icon": "☀️", "title": "모닝콜·브리핑 완료", "desc": "05:30 수신(2분 3초) · 07:34 스캔" }
+  ],
+  "routine": {
+    "progress": "5/8 완료",
+    "nextNote": "다음 14:00 네이버페이 브랜드뽑기 · 15:55 쿠팡 체험단",
+    "steps": [
+      { "time": "05:30", "name": "모닝콜", "state": "done" },
+      { "time": "07:00", "name": "쇼핑·혜택", "state": "done" },
+      { "time": "07:15", "name": "핫딜헌터", "state": "done" },
+      { "time": "08:15", "name": "정부24", "state": "done" },
+      { "time": "09:00", "name": "SpaceX", "state": "done" },
+      { "time": "14:00", "name": "브랜드뽑기", "state": "now", "statusText": "대기" },
+      { "time": "15:55", "name": "쿠팡체험단", "state": "todo" },
+      { "time": "23:59", "name": "쿠폰만료", "state": "todo" }
+    ]
+  },
+  "briefing": {
+    "date": "12.01",
+    "preview": "초미세먼지 나쁨 · 코스피 5,221(+6.2%) · SPCX $137.92",
+    "items": [
+      { "label": "날씨·대기", "text": "논현·신흥동 현재 7°C / 최고 12°C · 초미세먼지 나쁨(마스크 권장)" },
+      { "label": "증시·SpaceX", "text": "코스피 5,221.17(+6.21%) · SPCX 직전 종가 $137.92(+3.24%, 테슬라 합병 논의 지속)" },
+      { "label": "교통·일정", "text": "철도노조 준법투쟁 지연 주의 · 200적금(카뱅) 자동이체일" },
+      { "label": "전시·문화", "text": "인천시립박물관 〈음악도시 인천〉 정상 운영 (09:00~18:00, 무료)" }
+    ]
+  },
+  "spacex": {
+    "price": 137.92,
+    "avgCost": 134.16,
+    "targetProfit": 147.58,
+    "shares": "13.359주",
+    "cashKrw": "991,618원",
+    "changePct": "+2.80%",
+    "quietHours": "00:00~08:59 무음",
+    "stops": [100, 105, 110, 120]
+  },
+  "coupons": [
+    { "id": "c-gmarket-1201", "dDay": "D-DAY", "dType": "dday", "platform": "G마켓", "title": "무료 수령 쿠폰 8장", "expire": "2026-12-01 23:59" },
+    { "id": "c-kurly-1201", "dDay": "D-DAY", "dType": "dday", "platform": "네이버페이", "title": "컬리N마트 5% 멤버십 쿠폰", "expire": "2026-12-01 23:59" },
+    { "id": "c-musinsa-1202", "dDay": "D-1", "dType": "soon", "platform": "무신사", "title": "만료임박 쿠폰 3장", "expire": "2026-12-02 16:48" },
+    { "id": "c-kakao-wish", "dDay": "D-5", "dType": "soon", "platform": "카카오 선물하기", "title": "위시나우 무료 쿠폰 3장 (3천·5천·9천)", "expire": "2026-12-06 23:59" },
+    { "id": "c-mega-dec", "dDay": "D-30", "dType": "later", "platform": "유독", "title": "메가커피 쿠폰 2장", "expire": "2026-12-31" },
+    { "id": "c-twosome", "dDay": "D-49", "dType": "later", "platform": "카카오 선물함", "title": "투썸 스트로베리 초콜릿 생크림 (39,000원)", "expire": "2027-01-19" },
+    { "id": "c-mega-gift", "dDay": "D-328", "dType": "later", "platform": "카카오 선물함", "title": "메가MGC커피 4,000원권", "expire": "2027-10-25" }
+  ],
+  "moving": {
+    "targetComplex": "인천 동구 송현동 솔빛마을주공1차 (전용 60㎡)",
+    "targetTime": "내년 초 매매 이사 목표",
+    "minCashNeeded": "약 8,000만 원",
+    "creditLoan": "카카오뱅크 신용대출 4,700만 원 (DSR 산입)",
+    "incomeBase": "연봉 5,500만 원 기준",
+    "nextStep": "12월 중 실제 주담대 금리 비교표 작성 예정"
+  },
+  "lotto": {
+    "round": "제1252회 (11/28 추첨)",
+    "games": "5게임 구매 완료 (5,000원)",
+    "deposit": "예치금 18,800원",
+    "note": "당첨 결과는 성주 님이 물어보실 때만 확인해 드려요."
+  },
+  "parts": [
+    {
+      "id": "benefits",
+      "icon": "🎁",
+      "name": "혜택·쇼핑",
+      "summary": "오늘 +122원·쿠폰 22장 · 밤 만료 9장 · 쿠팡체험단 15:55",
+      "pending": true,
+      "items": [
+        { "title": "네이버페이 포인트", "badge": "잔액 846원", "desc": "12/1 07시 +79원 + 09시 추가 +3원(보험2·피죤1). 쇼핑라이브 10원 반영 여부 내일 재확인, 14:00 브랜드뽑기 대기." },
+        { "title": "G마켓 · 유독 · 다이소 · 올리브영", "badge": "오늘 만료 9장", "desc": "G마켓 +20원(3,866원)·오늘 밤 만료 8장 / 컬리N마트 5% 오늘 만료 / 다이소 743P / 올리브영 CJ ONE 3,541P." },
+        { "title": "무신사 적립금·무신사머니", "badge": "확인 대기", "desc": "스냅 좋아요 +20원(적립금 200원). 만료임박 쿠폰 3장(12/2 16:48). 무신사머니 가입 여부 선택 대기." },
+        { "title": "카카오 선물하기", "badge": "선택 대기", "desc": "받은선물 2건(투썸 케이크 D-49, 메가커피 D-328). 위시나우 무료 쿠폰 3장 수령. 체험단 제외 후 유지 여부 확인 대기." },
+        { "title": "쿠팡 체험단 오픈 알림", "badge": "오늘 15:55", "desc": "매주 화요일 15:55 모니터링 가동, 오픈 즉시 전화 알림." }
+      ]
+    },
+    {
+      "id": "apply",
+      "icon": "🎯",
+      "name": "무료응모",
+      "summary": "핫딜헌터 누적 33건(오늘 2건) · ddalkak.work 16건 선별 대기",
+      "pending": true,
+      "items": [
+        { "title": "핫딜헌터 9차 완료 (12/1)", "badge": "누적 33건", "desc": "독서IN 만족도 조사(메가커피 50명), 원주시 누리집 설문(커피 50명) 2건 응모 완료." },
+        { "title": "ddalkak.work 교차 검증", "badge": "16건 대기", "desc": "로그인 불필요 42건 중 기응모·지역한정 제외 16건 선별. 직업·의견 문항 확인 후 바로 응모 예정." }
+      ]
+    },
+    {
+      "id": "invest",
+      "icon": "🚀",
+      "name": "투자·재테크",
+      "summary": "SpaceX $137.92 (+2.80%) · 12/8 락업 해제 · 합병 논의",
+      "pending": false,
+      "items": [
+        { "title": "경보 규칙", "badge": "00~09시 무음", "desc": "+10%($147.58) 도달 시 절반 익절 전화 / $120·$110·$105·$100 하한 경보 가동 / 00:00~08:59 전화 금지." },
+        { "title": "주요 일정", "badge": "12/3 · 12/8", "desc": "12/3 테슬라 주총(SpaceX 합병 논의 주목), 12/8 보호예수 해제 물량 체크." }
+      ]
+    },
+    {
+      "id": "life",
+      "icon": "🏠",
+      "name": "이사·생활",
+      "summary": "솔빛주공1차 12월 금리 비교표 예정 · 정부24 매일 점검",
+      "pending": true,
+      "items": [
+        { "title": "정부24 혜택알리미", "badge": "매일 08:15", "desc": "12/1 점검 완료(신규 해당 없음). 근로자 휴양콘도 지원 등 28건 기록 유지." },
+        { "title": "12/1 캘린더 일정", "badge": "오늘", "desc": "200적금(카뱅) 자동이체 예정." }
+      ]
+    },
+    {
+      "id": "routine",
+      "icon": "⚽",
+      "name": "스포츠·루틴",
+      "summary": "평일 05:30 모닝콜 · 매일 07:32 아침 스캔 · 축구 분석 대기",
+      "pending": false,
+      "items": [
+        { "title": "평일 모닝콜", "badge": "05:30", "desc": "날씨·일정·SpaceX·증시·국내뉴스 + 오늘의 운세 3가지(재물·직장·연애) 한 호흡 전달." },
+        { "title": "축구 경기 분석", "badge": "요청 시만", "desc": "통화 중 성주 님이 먼저 꺼내실 때만 구두로 분석 전달(채팅 기록·결과 선공개 금지 준수)." }
+      ]
+    }
+  ],
+  "schedules": [
+    { "dBadge": "D-DAY", "dType": "dday", "title": "쿠팡 체험단 오픈 확인 (15:55)", "partId": "benefits", "partName": "혜택·쇼핑", "desc": "12.01 15:55 모니터링 · 오픈 확인 시 즉시 전화 알림", "pending": true },
+    { "dBadge": "D-DAY", "dType": "dday", "title": "오늘 밤 23:59 만료 쿠폰 9장", "partId": "benefits", "partName": "혜택·쇼핑", "desc": "G마켓 무료 쿠폰 8장 + 네이버페이 컬리N마트 5% 멤버십 쿠폰 오늘 소멸", "pending": true },
+    { "dBadge": "D-DAY", "dType": "dday", "title": "네이버페이 14:00 브랜드뽑기 · 200적금", "partId": "benefits", "partName": "혜택·쇼핑", "desc": "14:00 선착순 브랜드뽑기 오픈 · 카뱅 200적금 자동이체일", "pending": true },
+    { "dBadge": "D-1", "dType": "soon", "title": "무신사 만료임박 쿠폰 3장 마감", "partId": "benefits", "partName": "혜택·쇼핑", "desc": "12.02 16:48 마감 · 무신사머니 가입 여부 선택 대기 중", "pending": true },
+    { "dBadge": "D-2", "dType": "soon", "title": "테슬라 주총 · SpaceX 합병 이슈 체크", "partId": "invest", "partName": "투자·재테크", "desc": "12.03 테슬라 연례 주총 전후 합병 합의 보도 및 주가 변동 주시", "pending": false },
+    { "dBadge": "D-7", "dType": "later", "title": "SpaceX 180일 보호예수 해제", "partId": "invest", "partName": "투자·재테크", "desc": "12.08 락업 해제 물량 출회 여부 및 추가 매수·분할 익절 구간 점검", "pending": false }
+  ]
+}
