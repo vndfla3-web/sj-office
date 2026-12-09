@@ -1,5 +1,5 @@
 {
-  "updatedAt": "12.09 · 07:41",
+  "updatedAt": "12.09 · 09:06",
   "hero": {
     "headlineBefore": "성주님, 오늘은 ",
     "headlineHighlight": "낮까지 이슬비 · SpaceX 락업 해제 첫 거래일",
@@ -19,16 +19,16 @@
     { "icon": "⏰", "title": "평일 06:25 모닝콜 완료", "desc": "2분 39초 통화 · 날씨·증시·운세 전달 후 바로 종료" }
   ],
   "routine": {
-    "progress": "4/7 완료",
-    "nextNote": "다음 08:15 정부24 · 08:30 인천 공공임대 · 09:00 SpaceX 락업 반응 점검",
+    "progress": "7/7 완료",
+    "nextNote": "오늘 정기 오전 점검 모두 완료 (오후·장중 SpaceX 매시 :50 경보 가동 중)",
     "steps": [
       { "time": "06:25", "name": "모닝콜", "state": "done", "statusText": "2분39초" },
       { "time": "07:00", "name": "쇼핑·혜택", "state": "done" },
       { "time": "07:15", "name": "핫딜헌터", "state": "done" },
       { "time": "07:32", "name": "아침스캔", "state": "done" },
-      { "time": "08:15", "name": "정부24", "state": "todo" },
-      { "time": "08:30", "name": "공공임대", "state": "todo" },
-      { "time": "09:00", "name": "SpaceX", "state": "todo" }
+      { "time": "08:15", "name": "정부24", "state": "done" },
+      { "time": "08:30", "name": "공공임대", "state": "done" },
+      { "time": "09:00", "name": "SpaceX", "state": "done" }
     ]
   },
   "briefing": {
@@ -42,12 +42,12 @@
     ]
   },
   "spacex": {
-    "price": 135.125,
+    "price": 133.55,
     "avgCost": 134.15,
-    "targetProfit": 154.04,
+    "targetProfit": 153.80,
     "shares": "13.443주",
     "cashKrw": "698,206원",
-    "changePct": "+5.40% (원화 -3.51%)",
+    "changePct": "락업 해제 후 -4.48% (원화 -111,085원)",
     "quietHours": "00:00~08:59 무음",
     "stops": [100, 105, 110, 120]
   },
@@ -103,7 +103,7 @@
       "id": "invest",
       "icon": "🚀",
       "name": "투자·재테크",
-      "summary": "SpaceX $135.125 (원화 -87,097원 / -3.51%) · 본전 $140.04 · 락업 첫 정규장",
+      "summary": "SpaceX $133.55 (원화 -111,085원 / -4.48%) · 본전 $139.82 · 락업 해제 직후",
       "pending": false,
       "items": [
         { "title": "경보 규칙 (원화 기준)", "badge": "00~09시 무음", "desc": "원화 환산 수익률 +5%($147.04) / +10%($154.04) 이상 전화 · $120·$110·$105·$100 하한 경보." },
